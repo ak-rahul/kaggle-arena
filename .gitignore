@@ -1,0 +1,32 @@
+# Kaggle API key
+kaggle.json
+
+# Data
+data/
+input/
+*.csv
+*.parquet
+*.zip
+*.feather
+
+# Model weights
+*.pth
+*.pt
+*.pkl
+*.h5
+*.joblib
+*.onnx
+
+# Jupyter / Python
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
