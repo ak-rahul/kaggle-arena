@@ -24,7 +24,7 @@ Metric: accuracy
 
 Std across folds is about 0.025, so gaps under that are noise. Group features helped every model.
 
-Submitted: gradient boosting + group features. Public LB: TBD
+Submitted: gradient boosting + group features. Public LB: 0.77990
 
 ## Run
 
