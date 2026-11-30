@@ -45,6 +45,7 @@ ap.add_argument("--r-off", default="", help="rest crop starts (s after cue)")
 ap.add_argument("--val-seed", type=int, default=7)
 ap.add_argument("--val-at", default="", help="fixed evaluation crop start 'gesture,rest' in s after cue")
 ap.add_argument("--beta", type=float, default=1.0, help="krr source-recording weighting strength (0 = uniform)")
+ap.add_argument("--drop-train", default="", help="recordings never trained on (still evaluated), e.g. 23")
 ap.add_argument("--csp", action="store_true", help="add one-vs-rest CSP log-variances, fitted inside each fold")
 ap.add_argument("--smooth", action="store_true", help="average votes with 2 similar windows of the same file (batch)")
 args = ap.parse_args()
@@ -177,10 +178,11 @@ def ensemble(D):
 oof = {k: np.zeros((len(XV), 6)) for k in models}
 tp = {k: np.zeros((len(XT), 6)) for k in models}
 files = np.unique(F)
+dropped = [int(v) for v in args.drop_train.split(",") if v]
 fold_of = {f: k for k, (_, va) in enumerate(GroupKFold(n_splits=7).split(files, groups=files)) for f in files[va]}
 fold_v = np.array([fold_of[f] for f in FV])
 for k in range(7):
-    tr = np.flatnonzero(np.array([fold_of[f] for f in F]) != k)
+    tr = np.flatnonzero((np.array([fold_of[f] for f in F]) != k) & ~np.isin(F, dropped))
     va = np.flatnonzero(fold_v == k)
     ev = [(XV.iloc[va], FV[va]), (XT, FT)]
     Xb = None

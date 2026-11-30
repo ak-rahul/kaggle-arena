@@ -81,6 +81,10 @@ Tried and dropped (change in CV against the configuration it was added to):
 | Denser crops (9 per gesture) | 0.000 |
 | About 250 extra features and 7 more covariance views | +0.002 / +0.004 / -0.007 (seed 7 / 11 / centred) |
 | 1D CNN with Euclidean alignment, in the ensemble (0.46 alone) | -0.012 |
+| Common-average reference | +0.011, 95% interval -0.013 to +0.037 |
+| Hum removal at the measured frequency | -0.006 |
+| Per-file rank normalisation | -0.005 |
+| Resampling windows to a fixed length | -0.013 |
 | Kernel-ridge source weighting off | 0.000 |
 
 With 28 recordings and a per-recording std of about 0.25, the standard error of a
@@ -106,6 +110,20 @@ between the evaluation windows and the test; the size of the public split is not
 No leaks are used: no protocol order, durations, timestamps, action ids,
 matching test files to training recordings, annotation columns or expected class counts.
 
+## Why the LB may sit below CV
+
+`audit.py` shows that 7 recordings (10, 11, 15, 16, 22, 23, 24) carry strong 60 Hz hum and
+score a mean F1 of 0.50, against 0.75 for the other 21. Test files 3 and 5, 170 of the 348
+windows, look like that group. The grouping was made after seeing the scores, and removing
+the hum does not help, so hum may only mark a different site, device or set of people.
+
+The base model's CV is 0.7175 with a 95% interval of 0.63 to 0.80 over recordings
+(`compare.py`), so steps of about 0.01 cannot be told apart.
+
+A public notebook reports that test file 3 is the same recording as training recording 23.
+Nothing here matches them, but both submissions trained on recording 23. Leaving it out
+(`--drop-train 23`) changes 14 of 348 predictions, 5 of them in test file 3, and CV is 0.708.
+
 ## Run
 
 Kaggle CLI and uv are needed. Every step runs on Kaggle.
@@ -117,5 +135,7 @@ Kaggle CLI and uv are needed. Every step runs on Kaggle.
     uv run python kaggle_run.py watch emg-s-krr-csp               # prints RESULT lines
     uv run python kaggle_run.py fetch emg-s-krr-csp               # outputs to data/kernels/
 
+`best_bias.py` is the frozen script behind the other submission.
 `--val-seed 11` and `--val-at 0.8,0.1` give the other two evaluation setups. `diag.py`
-checks the sampling clock and `timing.py` checks where the test windows sit within a run.
+checks the sampling clock, `audit.py` the signal quality per file, and `compare.py` whether a
+gain between two runs exceeds the noise between recordings.
