@@ -30,7 +30,8 @@ All code is in `src/` and runs as private Kaggle kernels (`kaggle_run.py`).
   - Band-energy shares, energy in thirds of the window, neighbour correlations.
   - Hjorth parameters, mean and median frequency, AR(4).
   - IMU motion.
-- **Per-file adaptation (batch statistics, declared).** These use no labels.
+- **Per-file adaptation (batch statistics, declared).** These use no labels. Recording and
+  action ids only group windows, folds and statistics; no id is a feature.
   - Features are z-scored within each recording or test file.
   - Nine covariance views (full band, 3 sub-bands, 2 halves, 3 thirds) are re-centred by
     the file's log-Euclidean mean and mapped to tangent space.
@@ -99,18 +100,26 @@ weakest class (F1 about 0.5).
 
 Submissions:
 
-| Submission | CV | Public LB |
-|------------|----|-----------|
-| `best_bias`: mid crops, SVM + LightGBM, per-class bias (earlier version of `train.py`) | 0.697 (older validation, not comparable) | 0.69066 |
-| `s_krr_csp`: final configuration above | 0.718 | 0.65835 |
+| Submission | CV | Public LB | Private LB |
+|------------|----|-----------|------------|
+| `best_bias`: mid crops, SVM + LightGBM, per-class bias (earlier version of `train.py`) | 0.697 (older validation, not comparable) | 0.69066 | 0.68668 |
+| **`s_krr_csp`: final configuration above** | 0.718 | 0.65835 | **0.69747** |
 
-The two submissions differ on 45 of 348 windows. The model with the better CV scored worse
-on the public LB, so the CV ranking did not carry over. That may be noise or a real mismatch
-between the evaluation windows and the test; the size of the public split is not known here.
-No leaks are used: no protocol order, durations, timestamps, action ids,
-matching test files to training recordings, annotation columns or expected class counts.
+**Private rank: 150 of 458** (public rank 242), as shown on 2026-12-01, before verification.
+The two submissions differ on 45 of 348 windows. The public LB preferred `best_bias`; the
+private LB preferred `s_krr_csp`. With a gap of 0.011 between them, neither result shows
+that one is better. Both scored below their CV.
+
+The predictions do not use protocol order, durations, timestamps, action ids, annotation
+columns or expected class counts, and nothing matches test files to training recordings by
+hand. One limit on that: both submissions train on all 28 recordings, and public notebooks
+claim that training and test data overlap. Kernel ridge also gives more weight to training
+recordings that resemble the target file, so an overlap could have helped it. Retraining
+without the recording in question (`--drop-train`) changed 14 of 348 predictions.
 
 ## Why the LB may sit below CV
+
+This was written before the private scores were known.
 
 `audit.py` shows that 7 recordings (10, 11, 15, 16, 22, 23, 24) carry strong 60 Hz hum and
 score a mean F1 of 0.50, against 0.75 for the other 21. Test files 3 and 5, 170 of the 348
@@ -120,16 +129,12 @@ the hum does not help, so hum may only mark a different site, device or set of p
 The base model's CV is 0.7175 with a 95% interval of 0.63 to 0.80 over recordings
 (`compare.py`), so steps of about 0.01 cannot be told apart.
 
-A public notebook reports that test file 3 is the same recording as training recording 23.
-Nothing here matches them, but both submissions trained on recording 23. Leaving it out
-(`--drop-train 23`) changes 14 of 348 predictions, 5 of them in test file 3, and CV is 0.708.
-
 ## Run
 
 Kaggle CLI and uv are needed. Every step runs on Kaggle.
 
     cd src
-    uv run python kaggle_run.py push prep.py                      # Excel to parquet + EDA
+    uv run python kaggle_run.py push prep.py --internet           # Excel to parquet + EDA
     uv run python kaggle_run.py push train.py --after prep -- s_krr_csp \
         --session-norm --riemann --views more --crops 5 --models svm,lgb,krr --csp --smooth
     uv run python kaggle_run.py watch emg-s-krr-csp               # prints RESULT lines
@@ -139,3 +144,14 @@ Kaggle CLI and uv are needed. Every step runs on Kaggle.
 `--val-seed 11` and `--val-at 0.8,0.1` give the other two evaluation setups. `diag.py`
 checks the sampling clock, `audit.py` the signal quality per file, and `compare.py` whether a
 gain between two runs exceeds the noise between recordings.
+
+## Credits and license
+
+`krr_predict` and `smooth` in `src/train.py` and `fit_csp` in `src/features.py` are adapted from:
+
+> Arsen Zakaryan, *Aura EMG | Hum Removal with Held-Out Checks*, Kaggle, 2026.
+> https://www.kaggle.com/code/arsen123/aura-emg-hum-removal-with-held-out-checks (Apache-2.0)
+
+Those three functions are under Apache-2.0 ([text](THIRD_PARTY_LICENSE.md)); each one notes what
+was changed. The rest of the code in this folder has no license. Competition data is not
+included, and the competition rules allow its use only for the competition.

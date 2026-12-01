@@ -45,7 +45,7 @@ ap.add_argument("--r-off", default="", help="rest crop starts (s after cue)")
 ap.add_argument("--val-seed", type=int, default=7)
 ap.add_argument("--val-at", default="", help="fixed evaluation crop start 'gesture,rest' in s after cue")
 ap.add_argument("--beta", type=float, default=1.0, help="krr source-recording weighting strength (0 = uniform)")
-ap.add_argument("--drop-train", default="", help="recordings never trained on (still evaluated), e.g. 23")
+ap.add_argument("--drop-train", default="", help="recordings never trained on (still evaluated), e.g. 5,9")
 ap.add_argument("--csp", action="store_true", help="add one-vs-rest CSP log-variances, fitted inside each fold")
 ap.add_argument("--smooth", action="store_true", help="average votes with 2 similar windows of the same file (batch)")
 args = ap.parse_args()
@@ -107,6 +107,7 @@ if args.session_norm:
 
 def krr_predict(Xtr, ytr, gtr, Xev_list, gev_list):
     """Adapted from Arsen Zakaryan's public notebook (Apache-2.0), see README.
+    Changed: class-balanced sample weights, inputs clipped at 6 std, other features.
     RBF kernel ridge on one-hot targets, class-balanced. Each target file gets its own
     source-recording weights from a kernel mean distance between that file's windows and
     every training recording (no labels of the target file are used)."""
@@ -212,6 +213,7 @@ def report(name, P):
 
 def smooth(P, Fe, G):
     """Adapted from Arsen Zakaryan's public notebook (Apache-2.0), see README.
+    Changed: neighbours are searched on this pipeline's re-centred covariance features.
     Within each file, average every window's votes 50/50 with its 2 nearest windows
     (feature distance + vote distance), weighted by their confidence. Evaluation files have
     one window per run, like test files, so no near-duplicate crops can be neighbours."""

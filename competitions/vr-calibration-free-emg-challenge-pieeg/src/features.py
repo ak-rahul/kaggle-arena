@@ -145,6 +145,7 @@ def aligned_covs(covs, groups, ref, ref_groups):
 def fit_csp(C, y, n_cls=6):
     """One-vs-rest CSP per band on aligned covariances (training windows only).
     Adapted from Arsen Zakaryan's public notebook (Apache-2.0), see README.
+    Changed: works on per-file re-centred covariances; no source-recording weights.
     Returns per band an 8 x 18 filter matrix (top 2 + bottom 1 filters per class)."""
     W = []
     for b in range(C.shape[1]):
