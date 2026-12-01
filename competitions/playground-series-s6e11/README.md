@@ -67,11 +67,16 @@ because their errors differ most from the tree models'.
 
 | Submission | OOF AUC | Public LB | Private LB |
 |------------|---------|-----------|------------|
-| Full stack (`stack_v2`) | 0.95234 | 0.95275 | TBD |
-| Own-model stack (`stack_own`) | 0.95018 | 0.95093 | TBD |
+| **Full stack (`stack_v2`)** | 0.95234 | 0.95275 | **0.94953** |
+| Own-model stack (`stack_own`) | 0.95018 | 0.95093 | 0.94781 |
 
-Public LB tracked CV closely (+0.0004 and +0.0008), which is a sign the CV is honest.
-Public rank before the deadline: #913 of about 3,550 teams. Private rank: TBD.
+**Private rank: 110 of 3,768** (public rank 990). The winner scored 0.95019, 0.00066 ahead.
+The private score is 0.0028 below CV for the full stack and 0.0024 below for the own-model
+stack, although the public score had matched CV to within 0.0008. Both kept their order.
+
+After the stack was submitted, 30 more models from five public libraries were tried
+(`stack_v3`, not submitted): nested OOF 0.95241, a gain of 0.00008 that missed the threshold
+set in advance (0.0001), so `stack_v2` stayed. A wider regularisation range did not help.
 
 ## Reproduce
 
