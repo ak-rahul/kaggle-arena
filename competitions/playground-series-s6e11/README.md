@@ -112,3 +112,8 @@ Public out-of-fold libraries used in the stack (Kaggle datasets): dariushafshar 
 GPU members), goodpjw2008 (OOF bank), sametsssx, mathsonchain, masayakawamata (GPT-2
 target-first LM), megayak (target-first LM), bizziberri, busyaprime, sadamtorres (TabPFN + GBDT).
 The value/digit target-encoding idea comes from evgendvorkin's and goodpjw2008's public notebooks.
+
+## License
+
+[MIT](LICENSE.md) for the code in this folder. The competition data and the public out-of-fold
+libraries are not included and keep their own licences.
