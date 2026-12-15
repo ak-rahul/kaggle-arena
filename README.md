@@ -18,14 +18,18 @@
 
 | Competition | Problem | Score | Rank | |
 |:--|:--|:--|:--|:--|
+| [**Enveda CASMI26**](https://www.kaggle.com/competitions/enveda-CASMI26-molecule-id-mass-spectra) | Molecule ID from mass spectra | 0.369 MRR@25 | about 2,070 / 7,424 | [Write-up](competitions/enveda-CASMI26-molecule-id-mass-spectra/README.md) · [Notebook](competitions/enveda-CASMI26-molecule-id-mass-spectra/enveda-casmi26-molecule-id.ipynb) |
 | [**Playground S6E11**](https://www.kaggle.com/competitions/playground-series-s6e11) | Credit card fraud | 0.94953 ROC AUC | **110 / 3,768** (top 3%) | [Write-up](competitions/playground-series-s6e11/README.md) · [Code](competitions/playground-series-s6e11/src/) |
 | [**VR Calibration-Free EMG**](https://www.kaggle.com/competitions/vr-calibration-free-emg-challenge-pieeg) | Hand gestures from muscle signals | 0.69747 macro F1 | **150 / 458** | Code to follow |
 | [**Titanic**](https://www.kaggle.com/competitions/titanic) | Passenger survival | 0.79904 accuracy | 1,166 / 11,000 | [Write-up](competitions/titanic/README.md) · [Notebook](competitions/titanic/titanic.ipynb) |
 
-<sub>Private leaderboard for S6E11 and EMG, as shown on 2026-12-01. Titanic has only a rolling public leaderboard, so its rank is approximate.</sub>
+<sub>Private leaderboard for S6E11 and EMG as shown on 2026-12-01, for CASMI26 on 2026-12-15. Titanic has only a rolling public leaderboard, so its rank is approximate.</sub>
 
 ## Highlights
 
+- **Molecules from mass spectra.** Ranks candidate structures for unknown molecules from
+  MS/MS spectra. The final pick, a rebuilt public stack, scored 0.530 public but 0.369 private;
+  my own CV-chosen stack scored 0.403 public but 0.377 private, worth about 1,500 places.
 - **Credit card fraud.** Ten of my own models plus 223 credited public ones, stacked with
   nested validation and no leaderboard-tuned blends. It sat at 990 on the public board and
   finished 110th on the private one.
