@@ -18,11 +18,12 @@
 
 | Competition | Problem | Score | Rank | |
 |:--|:--|:--|:--|:--|
+| [**Playground S6E12**](https://www.kaggle.com/competitions/playground-series-s6e12) | Employee attrition | 0.83881 ROC AUC | **493 / 3,524** (top 14%) | [Write-up](competitions/playground-series-s6e12/README.md) · [Code](competitions/playground-series-s6e12/src/) |
 | [**Playground S6E11**](https://www.kaggle.com/competitions/playground-series-s6e11) | Credit card fraud | 0.94953 ROC AUC | **110 / 3,768** (top 3%) | [Write-up](competitions/playground-series-s6e11/README.md) · [Code](competitions/playground-series-s6e11/src/) |
 | [**VR Calibration-Free EMG**](https://www.kaggle.com/competitions/vr-calibration-free-emg-challenge-pieeg) | Hand gestures from muscle signals | 0.69747 macro F1 | **150 / 458** | Code to follow |
 | [**Titanic**](https://www.kaggle.com/competitions/titanic) | Passenger survival | 0.79904 accuracy | 1,166 / 11,000 | [Write-up](competitions/titanic/README.md) · [Notebook](competitions/titanic/titanic.ipynb) |
 
-<sub>Private leaderboard for S6E11 and EMG, as shown on 2026-12-01. Titanic has only a rolling public leaderboard, so its rank is approximate.</sub>
+<sub>Private leaderboard for S6E11 and EMG, as shown on 2026-12-01, and for S6E12 on 2027-01-01. Titanic has only a rolling public leaderboard, so its rank is approximate.</sub>
 
 ## Highlights
 
@@ -47,5 +48,6 @@
 ## License
 
 Licences are set per competition folder. [Playground S6E11](competitions/playground-series-s6e11/LICENSE.md)
-is MIT; folders without a licence file are not licensed for reuse. Competition data is not
-included, and public models used belong to their credited authors.
+and [Playground S6E12](competitions/playground-series-s6e12/LICENSE.md) are MIT; folders without a
+licence file are not licensed for reuse. Competition data is not included, and public models used
+belong to their credited authors.
