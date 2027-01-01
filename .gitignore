@@ -16,6 +16,11 @@ input/
 *.h5
 *.joblib
 *.onnx
+*.safetensors
+*.npy
+*.npz
+*.bin
+*.ckpt
 
 # Jupyter / Python
 .ipynb_checkpoints/
